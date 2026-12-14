@@ -9,13 +9,18 @@
     <dimen name="oneui_toolbar_height">64dp</dimen>
     <dimen name="oneui_toolbar_edge_inset">10dp</dimen>
 
-    <!-- List rows -->
-    <dimen name="oneui_row_padding">18dp</dimen>
-    <dimen name="oneui_row_padding_vertical">8dp</dimen>
+    <!-- List rows. The SESL preference numbers, taken from
+         tribalfs/sesl-androidx preference/preference/res/values/dimens.xml:
+         sesl_preference_item_padding_vertical 12dp, sesl_preference_summary_padding_top 1dp,
+         sesl_preference_item_icon_size 34dp. oneui_row_padding is 14dp so that the card margin
+         (10dp) plus the row padding puts the text 24dp from the screen edge, which is
+         oui_des_unclickablepref_text_padding_start_end in tribalfs/oneui-design. -->
+    <dimen name="oneui_row_padding">14dp</dimen>
+    <dimen name="oneui_row_padding_vertical">12dp</dimen>
     <dimen name="oneui_row_highlight_inset">5dp</dimen>
     <dimen name="oneui_icon_row_divider">62dp</dimen>
     <dimen name="oneui_list_row_min_height">56dp</dimen>
-    <dimen name="oneui_row_icon">38dp</dimen>
+    <dimen name="oneui_row_icon">34dp</dimen>
     <dimen name="oneui_row_icon_margin_end">16dp</dimen>
     <dimen name="oneui_row_divider_end_margin">24dp</dimen>
     <dimen name="oneui_row_switch_min_width">32dp</dimen>
@@ -23,7 +28,7 @@
     <dimen name="oneui_list_title_line_height">20sp</dimen>
     <dimen name="oneui_list_summary_size">13sp</dimen>
     <dimen name="oneui_list_summary_line_height">17sp</dimen>
-    <dimen name="oneui_list_summary_gap">2dp</dimen>
+    <dimen name="oneui_list_summary_gap">1dp</dimen>
     <dimen name="oneui_list_trailing_gap">12dp</dimen>
     <dimen name="oneui_list_leading_gap">16dp</dimen>
 

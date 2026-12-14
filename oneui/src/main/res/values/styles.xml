@@ -96,19 +96,22 @@
         <item name="android:orientation">horizontal</item>
         <item name="android:paddingStart">@dimen/oneui_row_padding</item>
         <item name="android:paddingEnd">@dimen/oneui_row_padding</item>
-        <item name="android:paddingTop">12dp</item>
-        <item name="android:paddingBottom">12dp</item>
+        <item name="android:paddingTop">@dimen/oneui_row_padding_vertical</item>
+        <item name="android:paddingBottom">@dimen/oneui_row_padding_vertical</item>
         <item name="android:background">@drawable/oneui_row_highlight</item>
         <item name="android:foreground">@null</item>
     </style>
 
-    <style name="OneUi.ListRow.Title">
+    <!-- parent="" on purpose: a dotted style name inherits from its prefix, so without this a
+         row title would inherit the row's min height and 12dp padding and the title and its
+         summary would each be a 56dp box. -->
+    <style name="OneUi.ListRow.Title" parent="">
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">wrap_content</item>
         <item name="android:textAppearance">@style/TextAppearance.OneUi.ListRow.Title</item>
     </style>
 
-    <style name="OneUi.ListRow.Summary">
+    <style name="OneUi.ListRow.Summary" parent="">
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">wrap_content</item>
         <item name="android:layout_marginTop">@dimen/oneui_list_summary_gap</item>
