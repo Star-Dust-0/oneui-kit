@@ -20,6 +20,16 @@ android {
     }
 }
 
+// AppCompat still pulls an old kotlin-stdlib-jdk7/jdk8 next to a newer kotlin-stdlib, and those
+// artifacts hold the same classes since Kotlin 1.8. Pin them all to one version.
+configurations.configureEach {
+    resolutionStrategy {
+        force 'org.jetbrains.kotlin:kotlin-stdlib:1.9.24'
+        force 'org.jetbrains.kotlin:kotlin-stdlib-jdk7:1.9.24'
+        force 'org.jetbrains.kotlin:kotlin-stdlib-jdk8:1.9.24'
+    }
+}
+
 dependencies {
     implementation project(':oneui')
     implementation 'androidx.appcompat:appcompat:1.7.0'

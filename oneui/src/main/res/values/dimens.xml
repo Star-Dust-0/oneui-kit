@@ -1,16 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- One UI dimensions, in dp unless the name says sp. -->
+<!-- One UI dimensions, in dp unless the name says sp. Values and their sources live in
+     docs/oneui-reference.md. -->
 <resources>
+    <!-- Cards and page frame -->
     <dimen name="oneui_card_radius">26dp</dimen>
     <dimen name="oneui_card_margin">10dp</dimen>
     <dimen name="oneui_card_gap">20dp</dimen>
-
-    <dimen name="oneui_row_padding">18dp</dimen>
-    <dimen name="oneui_row_highlight_inset">5dp</dimen>
     <dimen name="oneui_toolbar_height">64dp</dimen>
-    <dimen name="oneui_icon_row_divider">62dp</dimen>
+    <dimen name="oneui_toolbar_edge_inset">10dp</dimen>
 
+    <!-- List rows -->
+    <dimen name="oneui_row_padding">18dp</dimen>
+    <dimen name="oneui_row_padding_vertical">8dp</dimen>
+    <dimen name="oneui_row_highlight_inset">5dp</dimen>
+    <dimen name="oneui_icon_row_divider">62dp</dimen>
     <dimen name="oneui_list_row_min_height">56dp</dimen>
+    <dimen name="oneui_row_icon">38dp</dimen>
+    <dimen name="oneui_row_icon_margin_end">16dp</dimen>
+    <dimen name="oneui_row_divider_end_margin">24dp</dimen>
+    <dimen name="oneui_row_switch_min_width">32dp</dimen>
     <dimen name="oneui_list_title_size">15.5sp</dimen>
     <dimen name="oneui_list_title_line_height">20sp</dimen>
     <dimen name="oneui_list_summary_size">13sp</dimen>
@@ -22,34 +30,102 @@
     <dimen name="oneui_divider_height">1dp</dimen>
     <dimen name="oneui_divider_inset">16dp</dimen>
 
+    <!-- Switch -->
     <dimen name="oneui_switch_width">32dp</dimen>
     <dimen name="oneui_switch_height">20dp</dimen>
     <dimen name="oneui_switch_thumb_inset">2dp</dimen>
     <integer name="oneui_switch_anim_ms">200</integer>
 
+    <!-- Buttons -->
     <dimen name="oneui_pill_height">44dp</dimen>
     <dimen name="oneui_pill_padding_h">22dp</dimen>
     <dimen name="oneui_pill_label_size">15sp</dimen>
+    <dimen name="oneui_button_contained_min_height">52dp</dimen>
+    <dimen name="oneui_button_contained_radius">26dp</dimen>
+    <dimen name="oneui_button_contained_text">17sp</dimen>
+    <dimen name="oneui_button_outline_min_width">196dp</dimen>
+    <dimen name="oneui_button_outline_min_height">36dp</dimen>
+    <dimen name="oneui_button_outline_radius">18dp</dimen>
+    <dimen name="oneui_button_outline_stroke">0.3dp</dimen>
+    <dimen name="oneui_button_outline_text">15sp</dimen>
 
+    <!-- Chips -->
     <dimen name="oneui_chip_height">36dp</dimen>
     <dimen name="oneui_chip_padding_h">16dp</dimen>
     <dimen name="oneui_chip_label_size">14sp</dimen>
     <integer name="oneui_chip_anim_ms">220</integer>
 
-    <dimen name="oneui_segmented_height">42dp</dimen>
-    <dimen name="oneui_segmented_padding">3dp</dimen>
+    <!-- Segmented control -->
+    <dimen name="oneui_segmented_height">40dp</dimen>
+    <dimen name="oneui_segmented_radius">20dp</dimen>
+    <dimen name="oneui_segmented_pill_radius">18dp</dimen>
+    <dimen name="oneui_segmented_pill_stroke">2dp</dimen>
+    <dimen name="oneui_segmented_text">15sp</dimen>
 
+    <!-- Floating pill bar -->
+    <dimen name="oneui_pillbar_height">46dp</dimen>
+    <dimen name="oneui_pillbar_width">154dp</dimen>
+    <dimen name="oneui_pillbar_radius">12dp</dimen>
+    <dimen name="oneui_pillbar_border">0.25dp</dimen>
+    <dimen name="oneui_pillbar_item_radius">8dp</dimen>
+    <dimen name="oneui_pillbar_item_inset">4dp</dimen>
+    <dimen name="oneui_pillbar_text">15sp</dimen>
+    <dimen name="oneui_pillbar_icon">20dp</dimen>
+    <dimen name="oneui_pillbar_margin_bottom">16dp</dimen>
+    <dimen name="oneui_pillbar_elevation">3dp</dimen>
+    <integer name="oneui_pillbar_anim_ms">400</integer>
+
+    <!-- Bottom tab bar -->
+    <dimen name="oneui_bottombar_tab_text">15sp</dimen>
+    <dimen name="oneui_bottombar_tab_padding">8dp</dimen>
+    <dimen name="oneui_bottombar_side_margin_min">10dp</dimen>
+    <integer name="oneui_bottombar_show_ms">400</integer>
+    <integer name="oneui_bottombar_hide_ms">300</integer>
+
+    <!-- Grid menu -->
+    <dimen name="oneui_gridmenu_item_min_width">56dp</dimen>
+    <dimen name="oneui_gridmenu_item_min_height">78dp</dimen>
+    <dimen name="oneui_gridmenu_item_gap">8dp</dimen>
+    <dimen name="oneui_gridmenu_item_radius">12dp</dimen>
+    <dimen name="oneui_gridmenu_icon">24dp</dimen>
+    <dimen name="oneui_gridmenu_text">12sp</dimen>
+    <integer name="oneui_gridmenu_slide_ms">300</integer>
+
+    <!-- Drawer -->
+    <dimen name="oneui_drawer_header_height">56dp</dimen>
+    <dimen name="oneui_drawer_header_icon">48dp</dimen>
+    <dimen name="oneui_drawer_item_icon">24dp</dimen>
+    <dimen name="oneui_drawer_item_icon_margin_start">32dp</dimen>
+    <dimen name="oneui_drawer_item_text">18sp</dimen>
+    <dimen name="oneui_drawer_item_count_text">13sp</dimen>
+    <dimen name="oneui_drawer_item_radius">8dp</dimen>
+    <dimen name="oneui_drawer_category_radius">26dp</dimen>
+    <dimen name="oneui_drawer_category_min_height">52dp</dimen>
+    <dimen name="oneui_drawer_category_stroke">0.75dp</dimen>
+    <dimen name="oneui_drawer_category_elevation">3dp</dimen>
+
+    <!-- Radio -->
     <dimen name="oneui_radio_dot">20dp</dimen>
     <dimen name="oneui_radio_ring">1.3dp</dimen>
     <dimen name="oneui_radio_ring_selected">1.6dp</dimen>
     <dimen name="oneui_radio_inner">11dp</dimen>
 
+    <!-- Dialogs, sheets and tips -->
     <dimen name="oneui_dialog_margin">12dp</dimen>
     <dimen name="oneui_dialog_corner">28dp</dimen>
     <dimen name="oneui_dialog_padding_h">24dp</dimen>
     <dimen name="oneui_dialog_button_height">40dp</dimen>
     <dimen name="oneui_dialog_title_size">19sp</dimen>
+    <dimen name="oneui_sheet_drag_handle_min_height">24dp</dimen>
+    <integer name="oneui_sheet_enter_ms">300</integer>
+    <integer name="oneui_sheet_exit_ms">200</integer>
+    <dimen name="oneui_tip_arrow_width">16dp</dimen>
+    <dimen name="oneui_tip_arrow_height">12dp</dimen>
+    <dimen name="oneui_tip_message_text">15sp</dimen>
+    <dimen name="oneui_tip_message_margin">18dp</dimen>
+    <dimen name="oneui_tip_button_min_height">36dp</dimen>
 
+    <!-- Empty state -->
     <dimen name="oneui_empty_circle">84dp</dimen>
     <dimen name="oneui_empty_icon">40dp</dimen>
     <dimen name="oneui_empty_title_size">20sp</dimen>
@@ -57,6 +133,7 @@
     <dimen name="oneui_empty_button_max_width">250dp</dimen>
     <dimen name="oneui_empty_button_gap">10dp</dimen>
 
+    <!-- Page title -->
     <dimen name="oneui_page_title_size">35sp</dimen>
     <dimen name="oneui_page_title_line_height">41sp</dimen>
     <dimen name="oneui_page_title_small_size">21sp</dimen>
