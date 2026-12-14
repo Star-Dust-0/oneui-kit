@@ -5,6 +5,7 @@ plugins {
 android {
     namespace 'dev.oneui.demo'
     compileSdk 37
+    compileSdkMinor 1
 
     defaultConfig {
         applicationId 'dev.oneui.demo'
