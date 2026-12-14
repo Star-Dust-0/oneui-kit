@@ -25,7 +25,17 @@ def shell(command):
     return adb("shell", command)
 
 
-def shot(name):
+def shot(name, tries=4):
+    """Captures the screen, never over a system dialog: an ANR sheet dims the whole frame and
+    covers the very thing the capture is for."""
+    for attempt in range(tries):
+        dismiss_system_dialogs()
+        if focused_package():
+            break
+        print("another window is in front before", name, "attempt", attempt + 1, flush=True)
+        time.sleep(3)
+    else:
+        print("capturing", name, "while the app is not in front", flush=True)
     path = os.path.join(OUT, name + ".png")
     data = adb("exec-out", "screencap", "-p", binary=True).stdout or b""
     with open(path, "wb") as handle:
@@ -67,7 +77,9 @@ def dismiss_system_dialogs():
 
 
 def focused_package():
-    out = shell("dumpsys window windows | grep -E 'mCurrentFocus|mFocusedApp'").stdout or ""
+    """Only the current focus counts: mFocusedApp still names our app while a dialog sits on
+    top of it, which is how an ANR sheet ends up inside a screenshot."""
+    out = shell("dumpsys window windows | grep -m1 mCurrentFocus").stdout or ""
     return PKG in out
 
 
@@ -100,7 +112,7 @@ def main():
 
     # Let the launcher finish starting so it does not raise an ANR dialog over the captures.
     shell("input keyevent KEYCODE_HOME")
-    time.sleep(15)
+    time.sleep(20)
     dismiss_system_dialogs()
 
     for dark in (False, True):
