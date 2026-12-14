@@ -1,12 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
-    <!-- DayNight: values/ and values-night/ carry the two palettes, so the theme follows the
+    <!-- OneUITheme is the design library's own base theme: it carries the SESL parents and the
+         DayNight switch, so the components (and every dialog they inflate) get the One UI look
+         before this kit adds anything. Building on it is what makes a switch, a chip or a bottom
+         sheet look Samsung without a single custom view.
+         DayNight: values/ and values-night/ carry the two palettes, so the theme follows the
          system setting with no code. -->
-    <style name="Theme.OneUi" parent="Theme.AppCompat.DayNight.NoActionBar">
+    <style name="Theme.OneUi" parent="OneUITheme">
+        <item name="windowActionBar">false</item>
+        <item name="windowNoTitle">true</item>
         <item name="colorPrimary">@color/oneui_accent</item>
         <item name="colorPrimaryDark">@color/oneui_background</item>
         <item name="colorAccent">@color/oneui_accent</item>
+        <item name="colorSurface">@color/oneui_card</item>
+        <item name="colorOnSurface">@color/oneui_text</item>
         <item name="android:colorBackground">@color/oneui_background</item>
         <item name="android:windowBackground">@color/oneui_background</item>
         <item name="android:textColorPrimary">@color/oneui_text</item>

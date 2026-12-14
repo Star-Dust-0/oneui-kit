@@ -5,6 +5,11 @@ plugins {
 
 // The One UI design library and the SESL forks it sits on ship their own androidx classes, so the
 // plain androidx artifacts have to be kept out or the build fails on duplicate classes.
+// Each line below is a module that the design library's own dependency list replaces with a SESL
+// fork (tribalfs/sesl-androidx, tribalfs/sesl-material-components-android). A module with no SESL
+// fork - loader, cursoradapter, documentfile, print, interpolator, versionedparcelable - stays on
+// plain androidx and must not be excluded: excluding one of those removes a class the app needs at
+// runtime, which shows up as NoClassDefFoundError rather than a build error.
 allprojects {
     configurations.configureEach {
         exclude group: 'androidx.core', module: 'core'

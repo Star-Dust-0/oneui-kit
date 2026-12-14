@@ -67,7 +67,16 @@ The `Demo screenshots` workflow builds the demo app, runs it on an Android emula
 `demo-light`, `demo-dark`, `demo-scrolled-light`, `demo-scrolled-dark`, `demo-dialog-light` and
 `demo-dialog-dark` as the `demo-screenshots` artifact.
 
-## Licence
+## One UI theming on the device
 
-Apache-2.0. The values come from public One UI design measurements; no code, drawable or icon is
-copied from any third-party One UI library.
+The demo declares `theming-meta` in its manifest and ships `res/xml/meta_998_sesl_app.xml`, which
+is what lets the device palette and the One UI dark mode drive the SESL components. An app using
+this kit copies that file and changes `TargetPackageName` to its own package.
+
+## Attribution and licence
+
+MIT, see `LICENSE`. `Theme.OneUi` builds on `OneUITheme` from
+[tribalfs/oneui-design](https://github.com/tribalfs/oneui-design) (MIT), which resolves over the
+SESL forks of androidx and Material Components (Apache-2.0). `NOTICE` lists each of them with its
+link and what is used. [Good-Utilities](https://github.com/Alpish08/Good-Utilities) is a reference
+for the token numbers only; no code or resource is copied from it.

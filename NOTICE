@@ -1,0 +1,28 @@
+oneui-kit
+Copyright (c) 2026 Mohamed Elnaggar
+Licensed under the MIT License; the full text is in LICENSE.
+
+This project is a style layer for the One UI look. It contains no Samsung code and ships no
+Samsung resources. The look comes from these third-party works:
+
+1. tribalfs/oneui-design - MIT License
+   https://github.com/tribalfs/oneui-design
+   Resolved as io.github.tribalfs:oneui-design. The One UI 8 components this kit themes - the
+   widgets, the styles and the OneUITheme base theme - come from it.
+
+2. SESL AndroidX - Apache License 2.0
+   https://github.com/tribalfs/sesl-androidx
+   The SESL forks of appcompat, core, recyclerview, preference, picker and the rest, resolved
+   transitively through the design library.
+
+3. SESL Material Components - Apache License 2.0
+   https://github.com/tribalfs/sesl-material-components-android
+   The SESL fork of Material Components, resolved transitively through the design library.
+
+4. Alpish08/Good-Utilities - reference only
+   https://github.com/Alpish08/Good-Utilities
+   Used as a reference for the numbers in this kit's tokens: sizes, corner radii and spacings.
+   No code and no resource is copied from it.
+
+Samsung, One UI, SamsungOne and SESL are trademarks of Samsung Electronics Co., Ltd. This
+project is not affiliated with, sponsored or endorsed by Samsung.
