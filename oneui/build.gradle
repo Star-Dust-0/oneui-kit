@@ -5,6 +5,7 @@ plugins {
 android {
     namespace 'dev.oneui.kit'
     compileSdk 37
+    compileSdkMinor 1
 
     defaultConfig {
         minSdk 24
