@@ -1,0 +1,263 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/oneui_background">
+
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/scroll"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clipToPadding="false"
+        android:fillViewport="true"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingTop="8dp"
+            android:paddingBottom="32dp">
+
+            <TextView
+                android:id="@+id/large_title"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="18dp"
+                android:layout_marginEnd="18dp"
+                android:layout_marginBottom="@dimen/oneui_card_gap"
+                android:text="@string/page_title"
+                android:textAppearance="@style/TextAppearance.OneUi.PageTitle" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="22dp"
+                android:layout_marginBottom="8dp"
+                android:text="@string/section_switches"
+                android:textAppearance="@style/TextAppearance.OneUi.ListRow.Summary" />
+
+            <LinearLayout style="@style/OneUi.Card">
+
+                <LinearLayout style="@style/OneUi.ListRow">
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            style="@style/OneUi.ListRow.Title"
+                            android:text="@string/row_speed_title" />
+
+                        <TextView
+                            style="@style/OneUi.ListRow.Summary"
+                            android:text="@string/row_speed_summary" />
+                    </LinearLayout>
+
+                    <dev.oneui.kit.OneUiSwitch
+                        android:id="@+id/switch_speed"
+                        style="@style/OneUi.Switch" />
+                </LinearLayout>
+
+                <View style="@style/OneUi.Divider" />
+
+                <LinearLayout style="@style/OneUi.ListRow">
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            style="@style/OneUi.ListRow.Title"
+                            android:text="@string/row_save_title" />
+
+                        <TextView
+                            style="@style/OneUi.ListRow.Summary"
+                            android:text="@string/row_save_summary" />
+                    </LinearLayout>
+
+                    <dev.oneui.kit.OneUiSwitch
+                        android:id="@+id/switch_save"
+                        style="@style/OneUi.Switch" />
+                </LinearLayout>
+
+                <View style="@style/OneUi.Divider" />
+
+                <LinearLayout style="@style/OneUi.ListRow">
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            style="@style/OneUi.ListRow.Title"
+                            android:text="@string/row_theme_title" />
+
+                        <TextView
+                            style="@style/OneUi.ListRow.Summary"
+                            android:text="@string/row_theme_summary" />
+                    </LinearLayout>
+
+                    <ImageView
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:layout_marginStart="@dimen/oneui_list_trailing_gap"
+                        android:contentDescription="@null"
+                        android:rotation="180"
+                        android:src="@drawable/ic_oneui_arrow_back"
+                        android:tint="@color/oneui_text_secondary" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="22dp"
+                android:layout_marginTop="@dimen/oneui_card_gap"
+                android:layout_marginBottom="8dp"
+                android:text="@string/section_chips"
+                android:textAppearance="@style/TextAppearance.OneUi.ListRow.Summary" />
+
+            <LinearLayout style="@style/OneUi.Card">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:paddingStart="@dimen/oneui_row_padding"
+                    android:paddingTop="14dp"
+                    android:paddingEnd="@dimen/oneui_row_padding"
+                    android:paddingBottom="14dp">
+
+                    <TextView
+                        android:id="@+id/chip_today"
+                        style="@style/OneUi.Chip"
+                        android:layout_marginEnd="8dp"
+                        android:text="@string/chip_today" />
+
+                    <TextView
+                        android:id="@+id/chip_week"
+                        style="@style/OneUi.Chip"
+                        android:layout_marginEnd="8dp"
+                        android:text="@string/chip_week" />
+
+                    <TextView
+                        android:id="@+id/chip_month"
+                        style="@style/OneUi.Chip"
+                        android:text="@string/chip_month" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="22dp"
+                android:layout_marginTop="@dimen/oneui_card_gap"
+                android:layout_marginBottom="8dp"
+                android:text="@string/section_actions"
+                android:textAppearance="@style/TextAppearance.OneUi.ListRow.Summary" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:paddingStart="18dp"
+                android:paddingEnd="18dp">
+
+                <TextView
+                    android:id="@+id/button_apply"
+                    style="@style/OneUi.PillButton"
+                    android:layout_marginEnd="@dimen/oneui_empty_button_gap"
+                    android:text="@string/action_apply" />
+
+                <TextView
+                    android:id="@+id/button_cancel"
+                    style="@style/OneUi.PillButton.Tonal"
+                    android:text="@string/action_cancel" />
+            </LinearLayout>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="22dp"
+                android:layout_marginTop="@dimen/oneui_card_gap"
+                android:layout_marginBottom="8dp"
+                android:text="@string/section_empty"
+                android:textAppearance="@style/TextAppearance.OneUi.ListRow.Summary" />
+
+            <LinearLayout style="@style/OneUi.Card">
+
+                <LinearLayout style="@style/OneUi.EmptyState">
+
+                    <FrameLayout
+                        android:layout_width="@dimen/oneui_empty_circle"
+                        android:layout_height="@dimen/oneui_empty_circle"
+                        android:background="@drawable/oneui_empty_circle">
+
+                        <ImageView
+                            android:layout_width="@dimen/oneui_empty_icon"
+                            android:layout_height="@dimen/oneui_empty_icon"
+                            android:layout_gravity="center"
+                            android:contentDescription="@null"
+                            android:src="@drawable/ic_oneui_chart" />
+                    </FrameLayout>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="14dp"
+                        android:text="@string/empty_title"
+                        android:textAppearance="@style/TextAppearance.OneUi.Empty.Title" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:gravity="center"
+                        android:text="@string/empty_summary"
+                        android:textAppearance="@style/TextAppearance.OneUi.Empty.Summary" />
+
+                    <TextView
+                        android:id="@+id/empty_action"
+                        style="@style/OneUi.PillButton.Tonal"
+                        android:layout_marginTop="16dp"
+                        android:maxWidth="@dimen/oneui_empty_button_max_width"
+                        android:text="@string/action_apply" />
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/oneui_toolbar_height"
+        android:background="@color/oneui_background"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp">
+
+        <ImageView
+            android:id="@+id/back"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:contentDescription="@string/back"
+            android:src="@drawable/ic_oneui_arrow_back" />
+
+        <TextView
+            android:id="@+id/small_title"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="16dp"
+            android:alpha="0"
+            android:text="@string/page_title"
+            android:textAppearance="@style/TextAppearance.OneUi.PageTitle.Small" />
+    </LinearLayout>
+
+</FrameLayout>
