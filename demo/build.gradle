@@ -4,7 +4,7 @@ plugins {
 
 android {
     namespace 'dev.oneui.demo'
-    compileSdk 36
+    compileSdk 37
 
     defaultConfig {
         applicationId 'dev.oneui.demo'
@@ -15,23 +15,19 @@ android {
     }
 
     compileOptions {
-        sourceCompatibility JavaVersion.VERSION_17
-        targetCompatibility JavaVersion.VERSION_17
-    }
-}
-
-// AppCompat still pulls an old kotlin-stdlib-jdk7/jdk8 next to a newer kotlin-stdlib, and those
-// artifacts hold the same classes since Kotlin 1.8. Pin them all to one version.
-configurations.configureEach {
-    resolutionStrategy {
-        force 'org.jetbrains.kotlin:kotlin-stdlib:1.9.24'
-        force 'org.jetbrains.kotlin:kotlin-stdlib-jdk7:1.9.24'
-        force 'org.jetbrains.kotlin:kotlin-stdlib-jdk8:1.9.24'
+        sourceCompatibility JavaVersion.VERSION_21
+        targetCompatibility JavaVersion.VERSION_21
     }
 }
 
 dependencies {
     implementation project(':oneui')
-    implementation 'androidx.appcompat:appcompat:1.7.0'
-    implementation 'androidx.core:core:1.13.1'
+}
+
+configurations.configureEach {
+    resolutionStrategy {
+        force 'org.jetbrains.kotlin:kotlin-stdlib:2.4.10'
+        force 'org.jetbrains.kotlin:kotlin-stdlib-jdk7:2.4.10'
+        force 'org.jetbrains.kotlin:kotlin-stdlib-jdk8:2.4.10'
+    }
 }

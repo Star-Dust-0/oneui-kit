@@ -4,18 +4,30 @@ plugins {
 
 android {
     namespace 'dev.oneui.kit'
-    compileSdk 36
+    compileSdk 37
 
     defaultConfig {
         minSdk 24
     }
 
     compileOptions {
-        sourceCompatibility JavaVersion.VERSION_17
-        targetCompatibility JavaVersion.VERSION_17
+        sourceCompatibility JavaVersion.VERSION_21
+        targetCompatibility JavaVersion.VERSION_21
     }
 }
 
 dependencies {
-    api 'androidx.appcompat:appcompat:1.7.0'
+    // One UI 8 components, built on the SESL forks of appcompat/core/recyclerview and friends.
+    // The SESL artifacts arrive transitively; the GitHub Packages token is still required to resolve them.
+    api 'io.github.tribalfs:oneui-design:0.9.20+oneui8'
+}
+
+// AppCompat still pulls an old kotlin-stdlib-jdk7/jdk8 next to a newer kotlin-stdlib, and those
+// artifacts hold the same classes since Kotlin 1.8. Pin them all to one version.
+configurations.configureEach {
+    resolutionStrategy {
+        force 'org.jetbrains.kotlin:kotlin-stdlib:2.4.10'
+        force 'org.jetbrains.kotlin:kotlin-stdlib-jdk7:2.4.10'
+        force 'org.jetbrains.kotlin:kotlin-stdlib-jdk8:2.4.10'
+    }
 }
