@@ -70,6 +70,8 @@
     <!-- ============ Containers ============ -->
 
     <style name="OneUi.Card">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
         <item name="android:background">@drawable/oneui_card_bg</item>
         <item name="android:layout_marginStart">@dimen/oneui_card_margin</item>
         <item name="android:layout_marginEnd">@dimen/oneui_card_margin</item>
