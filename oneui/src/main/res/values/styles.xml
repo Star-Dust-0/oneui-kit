@@ -178,4 +178,159 @@
         <item name="android:paddingBottom">32dp</item>
     </style>
 
+    <!-- ============ Base styles for the groups below ============ -->
+
+    <style name="OneUi.Button" />
+    <style name="OneUi.Drawer" />
+    <style name="OneUi.BottomSheet" />
+
+    <!-- ============ Segmented control ============ -->
+
+    <style name="TextAppearance.OneUi.Segmented.Text" parent="TextAppearance.AppCompat">
+        <item name="android:textSize">@dimen/oneui_segmented_text</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:includeFontPadding">false</item>
+    </style>
+
+    <style name="OneUi.Segmented">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">@dimen/oneui_segmented_height</item>
+        <item name="android:background">@drawable/oneui_segmented_bg</item>
+        <item name="android:orientation">horizontal</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:padding">2dp</item>
+    </style>
+
+    <style name="OneUi.Segmented.Pill">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">match_parent</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:background">@drawable/oneui_segmented_pill_bg</item>
+        <item name="android:gravity">center</item>
+        <item name="android:textAppearance">@style/TextAppearance.OneUi.Segmented.Text</item>
+        <item name="android:textColor">@color/oneui_segmented_text_selected</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+    </style>
+
+    <!-- ============ Floating pill bar ============ -->
+
+    <style name="TextAppearance.OneUi.PillBar.Text" parent="TextAppearance.AppCompat">
+        <item name="android:textSize">@dimen/oneui_pillbar_text</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:includeFontPadding">false</item>
+    </style>
+
+    <style name="OneUi.PillBar">
+        <item name="android:layout_width">@dimen/oneui_pillbar_width</item>
+        <item name="android:layout_height">@dimen/oneui_pillbar_height</item>
+        <item name="android:background">@drawable/oneui_pillbar_bg</item>
+        <item name="android:elevation">@dimen/oneui_pillbar_elevation</item>
+        <item name="android:orientation">horizontal</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:padding">@dimen/oneui_pillbar_item_inset</item>
+    </style>
+
+    <style name="OneUi.PillBar.Item">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">match_parent</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:background">@drawable/oneui_pillbar_item_bg</item>
+        <item name="android:gravity">center</item>
+        <item name="android:orientation">horizontal</item>
+        <item name="android:textAppearance">@style/TextAppearance.OneUi.PillBar.Text</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+    </style>
+
+    <!-- ============ Grid menu ============ -->
+
+    <style name="TextAppearance.OneUi.GridMenu.Text" parent="TextAppearance.AppCompat">
+        <item name="android:textSize">@dimen/oneui_gridmenu_text</item>
+        <item name="android:textColor">@color/oneui_gridmenu_content</item>
+        <item name="android:includeFontPadding">false</item>
+    </style>
+
+    <style name="OneUi.GridMenuItem">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minWidth">@dimen/oneui_gridmenu_item_min_width</item>
+        <item name="android:minHeight">@dimen/oneui_gridmenu_item_min_height</item>
+        <item name="android:background">@drawable/oneui_row_highlight</item>
+        <item name="android:gravity">center</item>
+        <item name="android:orientation">vertical</item>
+        <item name="android:padding">@dimen/oneui_gridmenu_item_gap</item>
+        <item name="android:textAppearance">@style/TextAppearance.OneUi.GridMenu.Text</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+    </style>
+
+    <!-- ============ Buttons ============ -->
+
+    <style name="OneUi.Button.Contained">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minHeight">@dimen/oneui_button_contained_min_height</item>
+        <item name="android:paddingStart">24dp</item>
+        <item name="android:paddingEnd">24dp</item>
+        <item name="android:gravity">center</item>
+        <item name="android:background">@drawable/oneui_pill_button_bg</item>
+        <item name="android:textSize">@dimen/oneui_button_contained_text</item>
+        <item name="android:textColor">@color/oneui_on_accent</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+    </style>
+
+    <style name="OneUi.Button.Outline">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minWidth">@dimen/oneui_button_outline_min_width</item>
+        <item name="android:minHeight">@dimen/oneui_button_outline_min_height</item>
+        <item name="android:gravity">center</item>
+        <item name="android:background">@drawable/oneui_button_outline_bg</item>
+        <item name="android:textSize">@dimen/oneui_button_outline_text</item>
+        <item name="android:textColor">@color/oneui_button_outline_text</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+    </style>
+
+    <!-- ============ Drawer and bottom sheet ============ -->
+
+    <style name="TextAppearance.OneUi.Drawer.ItemText" parent="TextAppearance.AppCompat">
+        <item name="android:textSize">@dimen/oneui_drawer_item_text</item>
+        <item name="android:textColor">@color/oneui_text</item>
+        <item name="android:includeFontPadding">false</item>
+    </style>
+
+    <style name="OneUi.Drawer.Item">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="android:background">@drawable/oneui_drawer_item_bg</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:orientation">horizontal</item>
+        <item name="android:paddingStart">@dimen/oneui_drawer_item_icon_margin_start</item>
+        <item name="android:paddingEnd">16dp</item>
+        <item name="android:paddingTop">10dp</item>
+        <item name="android:paddingBottom">10dp</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+    </style>
+
+    <style name="OneUi.BottomSheet.DragHandle">
+        <item name="android:layout_width">40dp</item>
+        <item name="android:layout_height">4dp</item>
+        <item name="android:layout_gravity">center_horizontal</item>
+        <item name="android:layout_marginTop">10dp</item>
+        <item name="android:layout_marginBottom">10dp</item>
+        <item name="android:background">@drawable/oneui_sheet_drag_handle</item>
+    </style>
+
+    <style name="TextAppearance.OneUi.Tip.Text" parent="TextAppearance.AppCompat">
+        <item name="android:textSize">@dimen/oneui_tip_message_text</item>
+        <item name="android:textColor">@color/oneui_tip_text</item>
+        <item name="android:includeFontPadding">false</item>
+    </style>
+
 </resources>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The selected segment: filled with the accent, 2dp of transparent stroke for the inset. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="@color/oneui_accent" />
+    <corners android:radius="@dimen/oneui_segmented_pill_radius" />
+    <stroke android:width="@dimen/oneui_segmented_pill_stroke" android:color="@android:color/transparent" />
+</shape>

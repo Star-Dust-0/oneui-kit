@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- One UI tokens, light. Every value is a number from docs/oneui-reference.md. -->
+<!-- One UI tokens, light. Values and their sources live in docs/oneui-reference.md. -->
 <resources>
     <color name="oneui_background">#F4F4F7</color>
     <!-- card: #FFFFFF at 86% over background -->
@@ -21,6 +21,37 @@
     <color name="oneui_press_tint">#0D000000</color>
     <color name="oneui_selected_pill">#14000000</color>
 
+    <!-- segmented control -->
+    <color name="oneui_segmented_container">#E4E4E7</color>
+    <color name="oneui_segmented_text_selected">#FAFAFF</color>
+    <color name="oneui_segmented_text_unselected">#848487</color>
+
+    <!-- floating pill bar -->
+    <color name="oneui_pillbar_border">#DDDDDD</color>
+    <color name="oneui_pillbar_item_selected_bg">#EAEAEB</color>
+    <color name="oneui_pillbar_item_unselected_bg">#FAFAFF</color>
+    <color name="oneui_pillbar_text_selected">#387AFF</color>
+    <color name="oneui_pillbar_text_unselected">#B7B7BB</color>
+
+    <!-- grid menu -->
+    <color name="oneui_gridmenu_ripple">#1A000000</color>
+    <color name="oneui_gridmenu_content">#252525</color>
+
+    <!-- drawer -->
+    <color name="oneui_drawer_bg">#CCFCFCFC</color>
+    <color name="oneui_drawer_dim">#33000000</color>
+    <color name="oneui_drawer_item_selected_bg">#0D010102</color>
+    <color name="oneui_drawer_item_count">#8C8C8C</color>
+
+    <!-- outline button -->
+    <color name="oneui_button_outline_stroke">#252525</color>
+    <color name="oneui_button_outline_text">#252525</color>
+
+    <!-- tip popup -->
+    <color name="oneui_tip_bg">#474747</color>
+    <color name="oneui_tip_text">#FAFAFA</color>
+
+    <!-- icon colours for top-level settings rows -->
     <color name="oneui_icon_red">#F0544C</color>
     <color name="oneui_icon_orange">#F5822A</color>
     <color name="oneui_icon_green">#4CB848</color>
