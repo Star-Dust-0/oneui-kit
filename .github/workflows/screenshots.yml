@@ -33,6 +33,17 @@ jobs:
           ./gradlew :demo:assembleDebug --no-daemon --console=plain
           cp demo/build/outputs/apk/debug/*.apk demo-debug.apk
 
+      - name: Collect build evidence
+        if: always()
+        env:
+          GH_USERNAME: ${{ secrets.GH_USERNAME }}
+          GH_ACCESS_TOKEN: ${{ secrets.GH_ACCESS_TOKEN }}
+        run: |
+          mkdir -p evidence
+          ./gradlew :demo:dependencies --configuration debugRuntimeClasspath --no-daemon --console=plain > evidence/deps-debug.txt 2>&1 || true
+          # The merged manifest is where the theming-meta declaration and the theme actually land.
+          find demo/build/intermediates -path '*merged_manifest*' -name 'AndroidManifest.xml' -print -quit | xargs -r cat > evidence/merged-manifest.xml || true
+
       - name: Enable emulator acceleration
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules

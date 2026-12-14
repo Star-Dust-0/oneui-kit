@@ -19,6 +19,13 @@ android {
         sourceCompatibility JavaVersion.VERSION_21
         targetCompatibility JavaVersion.VERSION_21
     }
+
+    // The demo is built without R8 on purpose: a minified debug build hides the real stack trace
+    // behind obfuscated frames while the screens are being checked.
+    // If minify is ever turned on here or in another module, proguardFiles has to be set in the
+    // same buildTypes block. `minifyEnabled true` with no proguardFiles runs R8 with no keep rules
+    // at all, which strips the One UI components' reflectively-loaded classes and crashes the app
+    // on its first screen.
 }
 
 dependencies {

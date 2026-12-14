@@ -7,6 +7,12 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.OneUi.Demo">
 
+        <!-- One UI theming: lets the device palette and the One UI dark mode drive the SESL
+             components. The descriptor is res/xml/meta_998_sesl_app.xml. -->
+        <meta-data
+            android:name="theming-meta"
+            android:value="meta_998_sesl_app" />
+
         <activity
             android:name=".MainActivity"
             android:exported="true"
