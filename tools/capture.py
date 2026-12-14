@@ -5,6 +5,7 @@ Writes PNGs to evidence/ and evidence/crash.txt, which holds only this app's cra
 unrelated system app crashing on the emulator does not fail the run.
 """
 import os
+import re
 import subprocess
 import sys
 import time
@@ -13,6 +14,7 @@ PKG = "dev.oneui.demo"
 LAUNCH = PKG + "/.MainActivity"
 OUT = "evidence"
 APK = os.environ.get("APK_PATH", "demo-debug.apk")
+DIALOG_BUTTONS = ("Wait", "Close app", "OK", "Allow")
 
 
 def adb(*args, binary=False):
@@ -36,6 +38,39 @@ def set_night(enabled):
     time.sleep(3)
 
 
+def dump_ui():
+    shell("uiautomator dump /sdcard/ui.xml")
+    return shell("cat /sdcard/ui.xml").stdout or ""
+
+
+def tap(x, y, pause=1.5):
+    shell("input tap %d %d" % (int(x), int(y)))
+    time.sleep(pause)
+
+
+def dismiss_system_dialogs():
+    """Taps away launcher ANR and permission dialogs so they never land in a capture."""
+    for _ in range(4):
+        xml = dump_ui()
+        hit = None
+        for label in DIALOG_BUTTONS:
+            match = re.search(
+                r'text="%s"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"' % re.escape(label), xml)
+            if match:
+                x1, y1, x2, y2 = (int(v) for v in match.groups())
+                hit = ((x1 + x2) / 2, (y1 + y2) / 2)
+                break
+        if hit is None:
+            return
+        print("dismissing a system dialog", flush=True)
+        tap(*hit)
+
+
+def focused_package():
+    out = shell("dumpsys window windows | grep -E 'mCurrentFocus|mFocusedApp'").stdout or ""
+    return PKG in out
+
+
 def restart(dialog=False):
     shell("am force-stop " + PKG)
     time.sleep(1)
@@ -43,15 +78,17 @@ def restart(dialog=False):
         shell("am start -n " + LAUNCH + " --ez demo_dialog true")
     else:
         shell("am start -n " + LAUNCH)
-    time.sleep(6)
+    time.sleep(5)
+    dismiss_system_dialogs()
+    time.sleep(1)
+    print("app focused:", focused_package(), flush=True)
 
 
 def write_crash_log():
     raw = adb("logcat", "-b", "crash", "-d", binary=True).stdout or b""
     text = raw.decode("utf-8", "replace")
     mine = [line for line in text.splitlines() if PKG in line]
-    path = os.path.join(OUT, "crash.txt")
-    with open(path, "w") as handle:
+    with open(os.path.join(OUT, "crash.txt"), "w") as handle:
         handle.write("\n".join(mine))
     print("crash lines for this app:", len(mine), flush=True)
 
@@ -61,6 +98,11 @@ def main():
     print(adb("devices").stdout, flush=True)
     adb("install", "-r", APK)
 
+    # Let the launcher finish starting so it does not raise an ANR dialog over the captures.
+    shell("input keyevent KEYCODE_HOME")
+    time.sleep(15)
+    dismiss_system_dialogs()
+
     for dark in (False, True):
         mode = "dark" if dark else "light"
         set_night(dark)
@@ -68,6 +110,7 @@ def main():
         shot("demo-" + mode)
         shell("input swipe 540 1600 540 700 300")
         time.sleep(2)
+        dismiss_system_dialogs()
         shot("demo-scrolled-" + mode)
         restart(dialog=True)
         shot("demo-dialog-" + mode)
