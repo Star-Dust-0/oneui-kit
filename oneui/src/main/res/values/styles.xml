@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
+    <!-- Base style for the dot-namespaced names below: OneUi.Card and friends inherit from it. -->
+    <style name="OneUi" />
+
     <!-- ============ Text appearances ============ -->
 
     <style name="TextAppearance.OneUi.ListRow.Title" parent="TextAppearance.AppCompat">
