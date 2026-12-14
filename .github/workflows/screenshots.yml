@@ -23,6 +23,18 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
+          cache: gradle
+
+      # Maven Central answered 429 Too Many Requests to one of these runs. The cache keeps the
+      # dependencies and the Gradle distribution between runs instead of downloading them again.
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-${{ runner.os }}-${{ hashFiles('**/*.gradle*', '**/gradle-wrapper.properties') }}
+          restore-keys: |
+            gradle-${{ runner.os }}-
 
       - name: Build the demo APK
         env:
