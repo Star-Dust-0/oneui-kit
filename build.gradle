@@ -22,5 +22,10 @@ allprojects {
         exclude group: 'androidx.slidingpanelayout', module: 'slidingpanelayout'
         exclude group: 'androidx.swiperefreshlayout', module: 'swiperefreshlayout'
         exclude group: 'com.google.android.material', module: 'material'
+        // The three SESL picker artifacts share the androidx.picker namespace, which AGP 9 rejects.
+        // Nothing in the kit uses them yet.
+        exclude group: 'sesl.androidx.picker', module: 'picker-basic'
+        exclude group: 'sesl.androidx.picker', module: 'picker-color'
+        exclude group: 'sesl.androidx.picker', module: 'picker-app'
     }
 }
