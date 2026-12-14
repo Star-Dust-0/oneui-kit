@@ -41,6 +41,24 @@ def shot(name, tries=4):
     with open(path, "wb") as handle:
         handle.write(data)
     print("captured", name, len(data), "bytes", flush=True)
+    dump_ui_text(name)
+
+
+def dump_ui_text(tag):
+    """Saves the uiautomator tree beside the frame: the bounds in it are the only way to tell a
+    wrong token from a box that something else stretched."""
+    xml = dump_ui()
+    path = os.path.join(OUT, "ui-" + tag + ".xml")
+    with open(path, "w") as handle:
+        handle.write(xml)
+    lines = []
+    for match in re.finditer(r'text="([^"]*)"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', xml):
+        text, x1, y1, x2, y2 = match.group(1), *(int(v) for v in match.groups()[1:])
+        if text:
+            lines.append(f"{text!r} bounds=[{x1},{y1}][{x2},{y2}] h={y2 - y1}px w={x2 - x1}px")
+    with open(os.path.join(OUT, "ui-" + tag + ".txt"), "w") as handle:
+        handle.write("\n".join(lines) + "\n")
+    print("ui dump", tag, len(lines), "labelled nodes", flush=True)
 
 
 def set_night(enabled):
