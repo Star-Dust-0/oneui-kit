@@ -10,10 +10,10 @@ pluginManagement {
 // GH_USERNAME / GH_ACCESS_TOKEN environment (CI secrets) or from ~/.gradle/gradle.properties
 // as ghUsername / ghToken locally. Nothing secret is ever committed.
 val ghUsername: String = providers.gradleProperty("ghUsername").orNull
-    ?: System.getenv("GH_USERNAME").orNull
+    ?: System.getenv("GH_USERNAME")
     ?: ""
 val ghToken: String = providers.gradleProperty("ghToken").orNull
-    ?: System.getenv("GH_ACCESS_TOKEN").orNull
+    ?: System.getenv("GH_ACCESS_TOKEN")
     ?: ""
 val hasPackagesCredentials = ghUsername.isNotEmpty() && ghToken.isNotEmpty()
 
