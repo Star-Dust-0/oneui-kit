@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">One UI kit</string>
+    <string name="page_title">One UI kit</string>
+    <string name="row_speed_title">Live network speed</string>
+    <string name="row_speed_summary">Show the current speed in the status bar</string>
+    <string name="row_save_title">Save results</string>
+    <string name="row_save_summary">Keep every diagnostics run on the device</string>
+    <string name="row_theme_title">Theme</string>
+    <string name="row_theme_summary">Following system theme</string>
+    <string name="section_switches">Switches</string>
+    <string name="section_chips">Range</string>
+    <string name="section_actions">Actions</string>
+    <string name="section_empty">Empty state</string>
+    <string name="chip_today">Today</string>
+    <string name="chip_week">This week</string>
+    <string name="chip_month">This month</string>
+    <string name="action_apply">Apply</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="empty_title">Nothing to show yet</string>
+    <string name="empty_summary">Once there is data, it appears here.</string>
+    <string name="dialog_title">Remove this plan?</string>
+    <string name="dialog_message">The saved data plan will be removed from this device.</string>
+    <string name="dialog_confirm">Remove</string>
+    <string name="dialog_cancel">Keep</string>
+    <string name="back">Back</string>
+</resources>

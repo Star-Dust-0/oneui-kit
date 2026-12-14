@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One UI tokens, light. Every value is a number from docs/oneui-reference.md. -->
+<resources>
+    <color name="oneui_background">#F4F4F7</color>
+    <!-- card: #FFFFFF at 86% over background -->
+    <color name="oneui_card">#DBFFFFFF</color>
+    <color name="oneui_text">#111114</color>
+    <color name="oneui_text_secondary">#79797D</color>
+    <color name="oneui_accent">#3679FD</color>
+    <color name="oneui_on_accent">#FFFFFF</color>
+    <color name="oneui_accent_container">#E1EAFF</color>
+    <color name="oneui_tonal">#E7E7EA</color>
+    <color name="oneui_divider">#14000008</color>
+    <color name="oneui_switch_off">#C4C4C8</color>
+    <color name="oneui_slider_track">#D3D3D6</color>
+    <color name="oneui_error">#E5383B</color>
+    <color name="oneui_success">#3BB54A</color>
+    <color name="oneui_popup">#FFFFFF</color>
+
+    <!-- press feedback is a soft translucent fill, never a ripple -->
+    <color name="oneui_press_tint">#0D000000</color>
+    <color name="oneui_selected_pill">#14000000</color>
+
+    <color name="oneui_icon_red">#F0544C</color>
+    <color name="oneui_icon_orange">#F5822A</color>
+    <color name="oneui_icon_green">#4CB848</color>
+    <color name="oneui_icon_teal">#22B0A8</color>
+    <color name="oneui_icon_blue">#3679FD</color>
+    <color name="oneui_icon_purple">#7B5CF5</color>
+    <color name="oneui_icon_pink">#EC4F86</color>
+    <color name="oneui_icon_yellow">#F2A922</color>
+    <color name="oneui_icon_gray">#8A8A90</color>
+</resources>

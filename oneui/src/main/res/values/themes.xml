@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- DayNight: values/ and values-night/ carry the two palettes, so the theme follows the
+         system setting with no code. -->
+    <style name="Theme.OneUi" parent="Theme.AppCompat.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/oneui_accent</item>
+        <item name="colorPrimaryDark">@color/oneui_background</item>
+        <item name="colorAccent">@color/oneui_accent</item>
+        <item name="android:colorBackground">@color/oneui_background</item>
+        <item name="android:windowBackground">@color/oneui_background</item>
+        <item name="android:textColorPrimary">@color/oneui_text</item>
+        <item name="android:textColorSecondary">@color/oneui_text_secondary</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">@bool/oneui_light_system_bars</item>
+        <item name="android:windowLightNavigationBar">@bool/oneui_light_system_bars</item>
+        <item name="android:windowDrawsSystemBarBackgrounds">true</item>
+    </style>
+
+</resources>
