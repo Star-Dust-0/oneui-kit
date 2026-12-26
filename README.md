@@ -34,6 +34,22 @@ oneui-kit holds the tokens, styles and drawables that give an Android app a One 
 
 `OneUiSwitch` draws its own 32x20dp track with a 2dp thumb inset, so it does not depend on a `switchStyle` resolving to the right size; the track colour animates over 200ms. `OneUiTitleCollapse.attach(scrollView, largeTitle, smallTitle)` gives a page the One UI title fold: the large title stays centred, drifts up and fades out over the first 45% of the fold, and the small title fades in beside the back arrow between 50% and 85%.
 
+## Screenshots
+
+The demo app, captured from the `Demo screenshots` workflow on an Android emulator.
+
+<div align="center">
+
+| Light | Dark |
+| --- | --- |
+| <img src="docs/screenshots/demo-light.png" width="240"> | <img src="docs/screenshots/demo-dark.png" width="240"> |
+| **Scrolled, light** | **Scrolled, dark** |
+| <img src="docs/screenshots/demo-scrolled-light.png" width="240"> | <img src="docs/screenshots/demo-scrolled-dark.png" width="240"> |
+| **Dialog, light** | **Dialog, dark** |
+| <img src="docs/screenshots/demo-dialog-light.png" width="240"> | <img src="docs/screenshots/demo-dialog-dark.png" width="240"> |
+
+</div>
+
 ## Add it to an app
 
 With a published artifact:
@@ -76,7 +92,9 @@ Light and dark follow the system setting. There is nothing to switch in code.
 oneui-kit/
 ├── oneui/                    the library module
 ├── demo/                     the demo screen the screenshot workflow captures
-├── docs/oneui-reference.md   the One UI reference notes
+├── docs/
+│   ├── oneui-reference.md    the One UI reference notes
+│   └── screenshots/          the demo screenshots above
 ├── tools/capture.py          the demo screenshot capture script
 ├── build.gradle              root build file
 └── settings.gradle.kts       module list
