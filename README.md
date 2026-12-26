@@ -1,19 +1,19 @@
 # oneui-kit
 
-A small Android style layer for One UI: the tokens, styles and drawables that every app of mine can
-share, so a change here reaches all of them.
+طبقة تنسيق صغيرة لأندرويد بواجهة One UI: الألوان والمقاسات والأنماط والـdrawables اللي كل تطبيقاتي تقدر
+تشاركها، فأي تغيير هنا بيوصل لكلهم.
 
-Two modules:
+وحدتين:
 
-- `oneui` — the library. Colours, dimensions, text appearances, card / row / button / chip / switch
-  styles, a switch view, a page-title fold helper, and a DayNight theme.
-- `demo` — one screen that shows the whole layer. It is what the screenshot workflow captures.
+- `oneui` — المكتبة. الألوان، والمقاسات، وأنماط النصوص، وأنماط الكارت والصف والزرار والشريحة والمفتاح،
+  ومفتاح (switch view)، وأداة طيّ عنوان الصفحة، وثيم DayNight.
+- `demo` — شاشة واحدة بتعرض الطبقة كلها. وهي اللي معايناتها بتتصوّر.
 
-## Add it to an app
+## ضيفها لتطبيق
 
-Publish the library to your own Maven repository, or include it as a source module.
+انشر المكتبة على مستودع Maven بتاعك، أو ضيفها كموديول مصدري.
 
-With a published artifact:
+بـartifact منشور:
 
 ```groovy
 dependencies {
@@ -21,7 +21,7 @@ dependencies {
 }
 ```
 
-With a source module, add it to `settings.gradle` and depend on the project:
+كموديول مصدري، ضيفها في `settings.gradle` واعتمد على المشروع:
 
 ```groovy
 // settings.gradle
@@ -34,49 +34,49 @@ dependencies {
 }
 ```
 
-Then set the theme once in your manifest:
+بعد كده حط الثيم مرة واحدة في الـmanifest:
 
 ```xml
 <application android:theme="@style/Theme.OneUi">
 ```
 
-Light and dark follow the system setting. There is nothing to switch in code.
+الفاتح والغامق بيتبعوا إعداد النظام. مفيش حاجة تتغيّر في الكود.
 
-## What is in the layer
+## اللي جوه الطبقة
 
-| Area | Names |
+| المجال | الأسماء |
 |---|---|
-| Colours | `oneui_background`, `oneui_card`, `oneui_text`, `oneui_text_secondary`, `oneui_accent`, `oneui_on_accent`, `oneui_accent_container`, `oneui_tonal`, `oneui_divider`, `oneui_switch_off`, `oneui_slider_track`, `oneui_error`, `oneui_success`, `oneui_popup` |
-| Dimensions | `oneui_card_radius` (26dp), `oneui_card_margin` (10dp), `oneui_card_gap` (20dp), `oneui_row_padding` (18dp), `oneui_list_row_min_height` (56dp), `oneui_switch_width/height` (32/20dp), `oneui_pill_height` (44dp), `oneui_chip_height` (36dp), `oneui_dialog_corner` (28dp), `oneui_empty_circle` (84dp), `oneui_page_title_size` (35sp) |
-| Containers | `OneUi.Card`, `OneUi.Divider`, `OneUi.Dialog`, `OneUi.EmptyState` |
-| Rows | `OneUi.ListRow`, `OneUi.ListRow.Title`, `OneUi.ListRow.Summary` |
-| Controls | `OneUi.PillButton`, `OneUi.PillButton.Tonal`, `OneUi.Chip`, `OneUi.Switch` |
-| Text | `TextAppearance.OneUi.PageTitle`, `.PageTitle.Small`, `.ListRow.Title`, `.ListRow.Summary`, `.Dialog.Title`, `.Empty.Title`, `.Empty.Summary` |
-| Views | `dev.oneui.kit.OneUiSwitch`, `dev.oneui.kit.OneUiTitleCollapse` |
+| الألوان | `oneui_background`, `oneui_card`, `oneui_text`, `oneui_text_secondary`, `oneui_accent`, `oneui_on_accent`, `oneui_accent_container`, `oneui_tonal`, `oneui_divider`, `oneui_switch_off`, `oneui_slider_track`, `oneui_error`, `oneui_success`, `oneui_popup` |
+| المقاسات | `oneui_card_radius` (26dp), `oneui_card_margin` (10dp), `oneui_card_gap` (20dp), `oneui_row_padding` (18dp), `oneui_list_row_min_height` (56dp), `oneui_switch_width/height` (32/20dp), `oneui_pill_height` (44dp), `oneui_chip_height` (36dp), `oneui_dialog_corner` (28dp), `oneui_empty_circle` (84dp), `oneui_page_title_size` (35sp) |
+| الحاويات | `OneUi.Card`, `OneUi.Divider`, `OneUi.Dialog`, `OneUi.EmptyState` |
+| الصفوف | `OneUi.ListRow`, `OneUi.ListRow.Title`, `OneUi.ListRow.Summary` |
+| العناصر | `OneUi.PillButton`, `OneUi.PillButton.Tonal`, `OneUi.Chip`, `OneUi.Switch` |
+| النصوص | `TextAppearance.OneUi.PageTitle`, `.PageTitle.Small`, `.ListRow.Title`, `.ListRow.Summary`, `.Dialog.Title`, `.Empty.Title`, `.Empty.Summary` |
+| الـViews | `dev.oneui.kit.OneUiSwitch`, `dev.oneui.kit.OneUiTitleCollapse` |
 
-`OneUiSwitch` draws its own 32x20dp track with a 2dp thumb inset, so it does not depend on a
-`switchStyle` resolving to the right size. The track colour animates over 200ms.
+`OneUiSwitch` بيرسم مساره 32x20dp بنفسه مع 2dp للـthumb من جوه، فمش بيعتمد على
+`switchStyle` بيطلع بالمقاس الصح. لون المسار بيتحرك في 200ms.
 
-`OneUiTitleCollapse.attach(scrollView, largeTitle, smallTitle)` gives a page the One UI title fold:
-the large title stays centred, drifts up and fades out over the first 45% of the fold, and the small
-title fades in beside the back arrow between 50% and 85%.
+`OneUiTitleCollapse.attach(scrollView, largeTitle, smallTitle)` بيدّي الصفحة طيّة عنوان One UI:
+العنوان الكبير يفضل في النص، ويطلع لفوق ويتلاشى في أول 45% من الطيّة، والعنوان
+الصغير يظهر جنب سهم الرجوع بين 50% و85%.
 
-## Screenshots
+## الشاشات
 
-The `Demo screenshots` workflow builds the demo app, runs it on an Android emulator and uploads
-`demo-light`, `demo-dark`, `demo-scrolled-light`, `demo-scrolled-dark`, `demo-dialog-light` and
-`demo-dialog-dark` as the `demo-screenshots` artifact.
+سير العمل `Demo screenshots` بيبني تطبيق الديمو، ويشغّله على محاكي أندرويد، ويرفع
+`demo-light` و`demo-dark` و`demo-scrolled-light` و`demo-scrolled-dark` و`demo-dialog-light`
+و`demo-dialog-dark` كآرتيفاكت اسمه `demo-screenshots`.
 
-## One UI theming on the device
+## تنسيق One UI على الجهاز
 
-The demo declares `theming-meta` in its manifest and ships `res/xml/meta_998_sesl_app.xml`, which
-is what lets the device palette and the One UI dark mode drive the SESL components. An app using
-this kit copies that file and changes `TargetPackageName` to its own package.
+الديمو بيعلن `theming-meta` في الـmanifest وبيشحن `res/xml/meta_998_sesl_app.xml`، وده اللي بيخلّي لوحة ألوان الجهاز
+ووضع One UI الغامق يتحكموا في مكونات SESL. أي تطبيق بيستخدم الطبقة دي بينسخ الملف ده
+ويغيّر `TargetPackageName` لاسم الحزمة بتاعه.
 
-## Attribution and licence
+## الإسناد والترخيص
 
-MIT, see `LICENSE`. `Theme.OneUi` builds on `OneUITheme` from
-[tribalfs/oneui-design](https://github.com/tribalfs/oneui-design) (MIT), which resolves over the
-SESL forks of androidx and Material Components (Apache-2.0). `NOTICE` lists each of them with its
-link and what is used. [Good-Utilities](https://github.com/Alpish08/Good-Utilities) is a reference
-for the token numbers only; no code or resource is copied from it.
+MIT، شوف `LICENSE`. `Theme.OneUi` مبني على `OneUITheme` من
+[tribalfs/oneui-design](https://github.com/tribalfs/oneui-design) (MIT)، واللي بيحل عبر
+نسخ SESL من androidx وMaterial Components (Apache-2.0). ملف `NOTICE` بيسرد كل واحد منهم بلينكه
+واللي بيتستخدم منه. [Good-Utilities](https://github.com/Alpish08/Good-Utilities) مرجع
+لأرقام المقاسات بس؛ مفيش كود أو مورد منسوخ منه.
